@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+        content="Create a professional résumé for free with OpenResume Studio.">
+  <title>OpenResume Studio — Free Resume Builder</title>
+
+  <style>
+    :root {
+      --navy: #14263d;
+      --teal: #087f8c;
+      --bg: #f2f5f9;
+      --line: #dce3eb;
+      --muted: #536479;
+      --accent: #087f8c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--navy);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    button, input, textarea, select { font: inherit; }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 15px;
+      background: white;
+      color: var(--navy);
+      font-weight: 650;
+    }
+
+    button:hover { background: #edf4f6; }
+
+    button:focus-visible, input:focus-visible,
+    textarea:focus-visible, select:focus-visible {
+      outline: 3px solid #65bfc9;
+      outline-offset: 3px;
+    }
+
+    .primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: white;
+    }
+
+    .primary:hover { background: #066571; }
+
+    header {
+      background: white;
+      border-bottom: 1px solid var(--line);
+      padding: 18px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 43px;
+      height: 43px;
+      background: var(--navy);
+      color: white;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .brand strong { display: block; font-size: 18px; }
+    .brand small { color: var(--muted); }
+
+    .hero {
+      max-width: 1440px;
+      margin: auto;
+      padding: 32px 24px 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      border-radius: 30px;
+      padding: 6px 12px;
+      background: #dff3ed;
+      color: #17634e;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .06em;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      letter-spacing: -.04em;
+      margin: 12px 0;
+    }
+
+    .hero p { color: var(--muted); line-height: 1.6; }
+
+    .workspace {
+      max-width: 1440px;
+      margin: auto;
+      padding: 0 24px 40px;
+      display: grid;
+      grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .editor {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .editor h2 { font-size: 20px; margin: 0 0 8px; }
+    .hint { color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 650;
+      margin: 15px 0 6px;
+    }
+
+    input:not([type="checkbox"]), textarea, select {
+      display: block;
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      background: white;
+      color: var(--navy);
+    }
+
+    textarea { resize: vertical; min-height: 88px; }
+
+    .settings {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    input[type="color"] { height: 43px; padding: 4px; }
+
+    .check {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    .check input { margin-top: 4px; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    #status {
+      color: var(--muted);
+      font-size: 12px;
+      min-height: 18px;
+      margin-bottom: 0;
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .preview-top h2 { font-size: 16px; margin: 0; }
+
+    .paper {
+      background: white;
+      color: #202b38;
+      width: 100%;
+      max-width: 794px;
+      min-height: 1000px;
+      margin: auto;
+      padding: 48px;
+      box-shadow: 0 8px 36px #14263d12;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    .resume-head {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+
+    .paper h2 {
+      font-size: 32px;
+      line-height: 1.15;
+      margin: 0 0 8px;
+      letter-spacing: -.025em;
+    }
+
+    .role {
+      font-size: 17px;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+
+    .contact { font-size: 12px; color: #465568; margin: 0; }
+
+    .resume-section { margin: 0 0 22px; }
+
+    .paper h3 {
+      color: var(--accent);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      margin: 0 0 9px;
+    }
+
+    .entry {
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+    }
+
+    .classic { font-family: Georgia, "Times New Roman", serif; }
+    .classic .resume-head { text-align: center; }
+    .classic h3 { border-bottom: 1px solid #dce3eb; padding-bottom: 6px; }
+
+    .minimal .resume-head { border-bottom: 1px solid #cbd5e1; }
+    .minimal h3 { color: #202b38; letter-spacing: .06em; }
+    .minimal .role { color: #465568; }
+
+    footer {
+      padding: 0 24px 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+      .paper { min-height: 700px; }
+    }
+
+    @media (max-width: 500px) {
+      header { padding: 16px; }
+      .hero { padding: 24px 16px 16px; }
+      .workspace { padding: 0 12px 28px; }
+      .paper { padding: 24px; font-size: 12px; }
+      .paper h2 { font-size: 27px; }
+    }
+
+    @page { size: A4; margin: 15mm; }
+
+    @media print {
+      body { background: white; }
+      header, .hero, .editor, .preview-top, footer { display: none; }
+      .workspace {
+        display: block;
+        padding: 0;
+        margin: 0;
+        max-width: none;
+      }
+      .paper {
+        width: 100%;
+        max-width: none;
+        min-height: 0;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+        font-size: 11pt;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      .paper h2 { font-size: 26pt; }
+      .paper h3 { break-after: avoid; }
+      .resume-head, .entry { break-inside: avoid; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">OR</div>
+      <div>
+        <strong>OpenResume Studio</strong>
+        <small>Your experience. Your next opportunity.</small>
+      </div>
+    </div>
+    <button class="primary" id="printTop">Print / Save PDF</button>
+  </header>
+
+  <section class="hero">
+    <span class="badge">FREE • NO ACCOUNT • NO WATERMARK</span>
+    <h1>Your next chapter starts here.</h1>
+    <p>Build a clear, professional résumé. Edit on the left and preview on the right.</p>
+  </section>
+
+  <main class="workspace">
+    <section class="editor" aria-labelledby="editorTitle">
+      <h2 id="editorTitle">Make it yours</h2>
+      <p class="hint">Leave any section blank to hide it from your résumé.</p>
+
+      <div class="settings">
+        <div>
+          <label for="template">Template</label>
+          <select id="template">
+            <option value="modern">Modern</option>
+            <option value="classic">Classic</option>
+            <option value="minimal">Minimal</option>
+          </select>
+        </div>
+        <div>
+          <label for="accent">Accent color</label>
+          <input id="accent" type="color" value="#087f8c">
+        </div>
+      </div>
+
+      <label for="name">Full name</label>
+      <input id="name" maxlength="120" placeholder="Your name"
+             autocomplete="name">
+
+      <label for="role">Professional title</label>
+      <input id="role" maxlength="160" placeholder="Software Engineer">
+
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.com"
+             autocomplete="email">
+
+      <label for="phone">Phone</label>
+      <input id="phone" type="tel" placeholder="+1 555 123 4567"
+             autocomplete="tel">
+
+      <label for="location">Location</label>
+      <input id="location" placeholder="City, Country">
+
+      <label for="website">Website or LinkedIn</label>
+      <input id="website" placeholder="linkedin.com/in/yourname">
+
+      <label for="summary">Professional summary</label>
+      <textarea id="summary"
+        placeholder="Describe your strengths, relevant experience, and career focus."></textarea>
+
+      <p class="hint">
+        For the sections below, separate entries with a blank line.
+        Use “•” at the start of a line for a bullet.
+      </p>
+
+      <label for="experience">Experience</label>
+      <textarea id="experience" rows="7"
+        placeholder="Job Title — Company&#10;Jan 2024 – Present&#10;• Describe an achievement and its impact."></textarea>
+
+      <label for="education">Education</label>
+      <textarea id="education" rows="4"
+        placeholder="Degree — Institution&#10;Graduation year"></textarea>
+
+      <label for="skills">Skills</label>
+      <textarea id="skills"
+        placeholder="JavaScript, project management, data analysis"></textarea>
+
+      <label for="projects">Projects</label>
+      <textarea id="projects" rows="4"
+        placeholder="Project name&#10;• Explain what you built and the outcome."></textarea>
+
+      <label for="certifications">Certifications</label>
+      <textarea id="certifications"
+        placeholder="Certification — Issuer, Year"></textarea>
+
+      <label class="check" for="remember">
+        <input id="remember" type="checkbox">
+        <span>Save my draft in this browser. Avoid this on shared devices.</span>
+      </label>
+
+      <div class="actions">
+        <button id="sample">Load example</button>
+        <button id="clear">Clear all data</button>
+      </div>
+
+      <p id="status" role="status" aria-live="polite"></p>
+      <p class="hint">
+        This version does not send résumé content to a server.
+        Saved drafts remain in this browser until cleared.
+      </p>
+    </section>
+
+    <section aria-labelledby="previewTitle">
+      <div class="preview-top">
+        <h2 id="previewTitle">Live preview</h2>
+        <button id="printPreview">Print / Save PDF</button>
+      </div>
+      <article id="resume" class="paper modern"
+               aria-label="Résumé preview"></article>
+    </section>
+  </main>
+
+  <footer>
+    OpenResume Studio — Free to use. Built for your next opportunity.
+  </footer>
+
+  <script>
+    "use strict";
+
+    const $ = id => document.getElementById(id);
+    const key = "openresume-studio-draft-v1";
+    const fields = [
+      "name", "role", "email", "phone", "location", "website",
+      "summary", "experience", "education", "skills",
+      "projects", "certifications", "template", "accent"
+    ];
+
+    const sections = [
+      ["summary", "Professional Summary"],
+      ["experience", "Experience"],
+      ["education", "Education"],
+      ["skills", "Skills"],
+      ["projects", "Projects"],
+      ["certifications", "Certifications"]
+    ];
+
+    function message(text) {
+      $("status").textContent = text;
+    }
+
+    function values() {
+      return Object.fromEntries(fields.map(id => [id, $(id).value]));
+    }
+
+    function apply(data) {
+      fields.forEach(id => {
+        if (typeof data[id] === "string") {
+          $(id).value = data[id];
+        }
+      });
+    }
+
+    function element(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function render() {
+      const data = values();
+      const resume = $("resume");
+      const allowed = ["modern", "classic", "minimal"];
+      const template = allowed.includes(data.template)
+        ? data.template : "modern";
+
+      resume.className = "paper " + template;
+      resume.style.setProperty(
+        "--accent",
+        /^#[0-9a-f]{6}$/i.test(data.accent) ? data.accent : "#087f8c"
+      );
+      resume.replaceChildren();
+
+      const head = element("div", undefined, "resume-head");
+      head.append(element("h2", data.name.trim() || "Your Name"));
+
+      if (data.role.trim()) {
+        head.append(element("p", data.role.trim(), "role"));
+      }
+
+      const contact = ["email", "phone", "location", "website"]
+        .map(id => data[id].trim())
+        .filter(Boolean)
+        .join("  |  ");
+
+      if (contact) head.append(element("p", contact, "contact"));
+      resume.append(head);
+
+      sections.forEach(([id, title]) => {
+        const text = data[id].trim();
+        if (!text) return;
+
+        const section = element("section", undefined, "resume-section");
+        section.append(element("h3", title));
+
+        text.split(/\n\s*\n/).forEach(entry => {
+          section.append(element("div", entry, "entry"));
+        });
+
+        resume.append(section);
+      });
+    }
+
+    function save() {
+      if (!$("remember").checked) return;
+      try {
+        localStorage.setItem(key, JSON.stringify(values()));
+        message("Draft saved in this browser.");
+      } catch {
+        message("Browser storage is unavailable. Keep this page open while editing.");
+      }
+    }
+
+    let saveTimer;
+
+    fields.forEach(id => {
+      $(id).addEventListener("input", () => {
+        render();
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(save, 350);
+      });
+    });
+
+    $("remember").addEventListener("change", () => {
+      clearTimeout(saveTimer);
+      if ($("remember").checked) {
+        save();
+      } else {
+        try {
+          localStorage.removeItem(key);
+          message("Saved draft removed. Current edits remain on screen.");
+        } catch {
+          message("Storage could not be cleared. Check your browser’s site-data settings.");
+        }
+      }
+    });
+
+    $("sample").addEventListener("click", () => {
+      const hasContent = fields
+        .filter(id => !["template", "accent"].includes(id))
+        .some(id => $(id).value.trim());
+
+      if (hasContent && !confirm("Replace your current résumé with an example?")) {
+        return;
+      }
+
+      apply({
+        name: "Alex Morgan",
+        role: "Frontend Developer",
+        email: "alex@example.com",
+        phone: "",
+        location: "Austin, TX",
+        website: "portfolio.example",
+        summary: "Frontend developer focused on accessible interfaces, clear user experiences, and maintainable code.",
+        experience: "Frontend Developer — Example Company\n2023 – Present\n• Built responsive interfaces with JavaScript and CSS.\n• Collaborated with designers to improve navigation and accessibility.",
+        education: "B.S. Computer Science — Example University\n2023",
+        skills: "HTML, CSS, JavaScript, Git, accessibility, responsive design",
+        projects: "Community Resource Directory\n• Created a searchable directory with mobile-friendly layouts.",
+        certifications: "",
+        template: "modern",
+        accent: "#087f8c"
+      });
+      render();
+      save();
+      if (!$("remember").checked) message("Fictional example loaded.");
+    });
+
+    $("clear").addEventListener("click", () => {
+      if (!confirm("Clear your résumé and any saved draft?")) return;
+      clearTimeout(saveTimer);
+      fields.forEach(id => {
+        if (!["template", "accent"].includes(id)) $(id).value = "";
+      });
+      $("template").value = "modern";
+      $("accent").value = "#087f8c";
+      $("remember").checked = false;
+      try {
+        localStorage.removeItem(key);
+        message("Résumé and saved draft cleared.");
+      } catch {
+        message("Editor cleared. Remove site data in browser settings to clear storage.");
+      }
+      render();
+    });
+
+    function printResume() {
+      render();
+      window.print();
+    }
+
+    $("printTop").addEventListener("click", printResume);
+    $("printPreview").addEventListener("click", printResume);
+
+    try {
+      const stored = localStorage.getItem(key);
+      if (stored) {
+        const data = JSON.parse(stored);
+        if (data && typeof data === "object" && !Array.isArray(data)) {
+          apply(data);
+          $("remember").checked = true;
+          message("Saved draft restored from this browser.");
+        }
+      }
+    } catch {
+      message("Saved draft could not be restored.");
+    }
+
+    render();
+  </script>
+</body>
+</html>
